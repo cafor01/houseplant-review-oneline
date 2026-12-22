@@ -2,8 +2,8 @@ from pathlib import Path
 
 
 REVIEW = (
-    "You moved me from the dark corner to a slightly different dark corner; "
-    "I rate your light-placement strategy as a lateral transfer with no measurable growth."
+    "Annual review: Watering—sporadic; light—below target; yellowing—exceeds expectations; "
+    "owner attendance—0/5. You've cultivated plausible deniability, not growth."
 )
 OUTPUT = Path("/output/entry.txt")
 

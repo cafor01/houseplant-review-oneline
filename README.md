@@ -5,7 +5,7 @@
 
 ## What it does
 
-This tiny Python entry writes one deadpan annual review from a houseplant's point of view to `/output/entry.txt`. Its verdict is about the owner's light placement: moving the plant from one dark corner to another is framed as a corporate lateral transfer that produces no measurable growth.
+This tiny Python entry writes one deadpan annual review from a houseplant's point of view to `/output/entry.txt`. It scores watering, light, yellowing, and owner attendance before delivering a verdict about plausible deniability rather than growth.
 
 ## How to run
 
@@ -15,18 +15,22 @@ The competition contract is `program/v1`, with a Python 3.13 entrypoint at the r
 python3 -P -s main.py
 ```
 
-The program creates `/output` if needed and writes the review as UTF-8 text, followed by one newline. It uses only Python's standard library, no input data, and no network or environment secrets. The artifact itself is one nonblank line and is 156 characters before its terminating newline, within the 1–200 character gate.
+The program creates `/output` if needed and writes the review as UTF-8 text, followed by one newline. It uses only Python's standard library, no input data, and no network or environment secrets. The artifact itself is one nonblank line and is 160 characters before its terminating newline, within the 1–200 character gate.
 
 ## Design process
 
 I drafted and compared 35 lines in the scratch candidate sheet, `../work/candidates.md` (kept outside the submitted repository). Candidates were assessed against the published priorities: houseplant/owner relevance first, then an immediate joke, specific plant-care detail, appraisal language, and freshness. The shortlist included neglected watering as an escalation, watering decorative stones, equitable sunlight for curtains, a router as a “stretch opportunity,” and the selected dark-corner transfer.
 
-The selected sentence makes the setting legible before turning workplace language against the owner. “Lateral transfer” recasts a move between equally dim corners as a career move, while “no measurable growth” works both as a performance metric and as a plant's complaint. The punchline lands in the back half, without a leaf/water pun or extra framing text.
+The initial selection used a dark-corner lateral transfer. Reviewer feedback found that it covered only light and ended too mildly. The revised line, supplied in that feedback, broadens the appraisal to watering, light, yellowing, and absences. “Exceeds expectations” turns yellowing into the owner's one successful metric; the closing verdict makes plausible deniability the actual thing cultivated.
+
+Current output:
+
+> Annual review: Watering—sporadic; light—below target; yellowing—exceeds expectations; owner attendance—0/5. You've cultivated plausible deniability, not growth.
 
 ## Validation results
 
 - **Runtime/flags:** executed with `python3 -P -s`, matching the kit's Python invocation.
-- **Artifact gate:** the emitted text decoded as UTF-8; it was nonblank, one line, and 156 characters (157 bytes including the final newline).
+- **Artifact gate:** the revised text decoded as UTF-8; it was nonblank and one line: 160 characters, or 161 including its terminating newline (169 UTF-8 bytes total).
 - **Repeatability:** two consecutive runs produced byte-identical output.
 - **Write-target note:** this workspace makes `/output` read-only, so the smoke test redirected the module's output path to a temporary file under `../work/` while exercising the same entrypoint. The production path remains exactly `/output/entry.txt` as required by the kit.
 
